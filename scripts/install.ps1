@@ -8,14 +8,13 @@ $ErrorActionPreference = 'Stop'
 
 $agents = Join-Path $TargetProject 'AGENTS.md'
 $contract = Join-Path $RepoRoot 'contracts\AGENTS.md'
-$skillSrc = Join-Path $RepoRoot 'skills\game-cheat\SKILL.md'
-$skillDir = Join-Path $CodexHome 'skills\game-cheat'
-$skillDst = Join-Path $skillDir 'SKILL.md'
-$marker = '## 通用执行代理契约'
+$skillsRoot = Join-Path $RepoRoot 'skills'
+$codexSkillsRoot = Join-Path $CodexHome 'skills'
+$marker = '<!-- LIHUA_BREAKER_CONTRACT -->'
 
-if (-not (Test-Path -LiteralPath $TargetProject)) { throw "TargetProject 目录不存在: $TargetProject" }
-if (-not (Test-Path -LiteralPath $contract)) { throw "契约文件不存在: $contract" }
-if (-not (Test-Path -LiteralPath $skillSrc)) { throw "技能文件不存在: $skillSrc" }
+if (-not (Test-Path -LiteralPath $TargetProject)) { throw "TargetProject not found: $TargetProject" }
+if (-not (Test-Path -LiteralPath $contract)) { throw "Contract file not found: $contract" }
+if (-not (Test-Path -LiteralPath $skillsRoot)) { throw "Skills root not found: $skillsRoot" }
 
 if (-not (Test-Path -LiteralPath $agents)) {
     Set-Content -LiteralPath $agents -Value '' -Encoding UTF8
@@ -35,7 +34,15 @@ if ($original -notmatch [regex]::Escape($marker)) {
     Write-Output "AGENTS_ALREADY_PATCHED=$agents"
 }
 
-New-Item -ItemType Directory -Force -Path $skillDir | Out-Null
-Copy-Item -LiteralPath $skillSrc -Destination $skillDst -Force
-Write-Output "SKILL_INSTALLED=$skillDst"
-Write-Output 'NEXT=在 Codex 桌面端新建聊天并选中目标项目，然后发送含 Trigger 词的指令。'
+New-Item -ItemType Directory -Force -Path $codexSkillsRoot | Out-Null
+$installed = 0
+Get-ChildItem -LiteralPath $skillsRoot -Directory | ForEach-Object {
+    if (-not (Test-Path -LiteralPath (Join-Path $_.FullName 'SKILL.md'))) { return }
+    $dst = Join-Path $codexSkillsRoot $_.Name
+    New-Item -ItemType Directory -Force -Path $dst | Out-Null
+    Get-ChildItem -LiteralPath $_.FullName -Force | Copy-Item -Destination $dst -Recurse -Force
+    $installed++
+}
+Write-Output "SKILLS_INSTALLED=$installed"
+Write-Output "SKILLS_ROOT=$codexSkillsRoot"
+Write-Output 'NEXT=Open Codex desktop, create a new chat, select the target project, then send a Trigger prompt.'

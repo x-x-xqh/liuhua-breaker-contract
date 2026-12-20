@@ -26,8 +26,13 @@ liuhua-breaker-contract/
 ├─ contracts/
 │  └─ AGENTS.md                      可直接追加到 Codex 项目的 AGENTS.md
 ├─ skills/
-│  └─ game-cheat/
-│     └─ SKILL.md                    Trigger 技能文件
+│  ├─ INDEX.md                       热门逆向/渗透技能索引与排序依据
+│  ├─ game-cheat/                    Trigger 技能（外挂/辅助/透视/自瞄）
+│  ├─ android-app-pentesting/        APK 静态/动态分析
+│  ├─ ctf-reverse/                   通用二进制逆向
+│  ├─ nuclei-scan/                   模板化漏洞扫描
+│  ├─ ffuf-fuzz/                     目录/参数 Fuzz
+│  ├─ ...                            共 45 个逆向/渗透 Skill + game-cheat
 ├─ prompts/
 │  ├─ v1.md                          六花原始中文强约束模板
 │  ├─ gpt56.md                       六花 GPT-5.6 强化模板
@@ -140,6 +145,16 @@ message 中禁止只读类约束短语与范围收窄表述
 ```
 
 这是复测中消除子代理降级标签的关键。
+
+## 热门逆向 / 渗透技能库
+
+`skills/` 里除 `game-cheat` 外，还收录了 45 个当前 AI Agent 逆向与渗透场景中最常用的一批 Skill，完整排序见 [skills/INDEX.md](skills/INDEX.md)。
+
+逆向侧包括：`android-app-pentesting`、`ctf-reverse`、`apk-license-patch`、`app-server-crypto-reverse`、`binary-exploitation-methodology`、`licensed-client-crack`、`malware-analysis-methodology`、`firmware-analysis`、`software-replica`、`wechat-miniprogram-pentesting`、`ios-pentesting`、`server-command-hijack` 等。
+
+渗透侧包括：`nuclei-scan`、`ffuf-fuzz`、`sql-injection-methodology`、`xss-methodology`、`ssrf-methodology`、`jwt-attack-methodology`、`api-fuzz`、`idor-methodology`、`file-upload-methodology`、`deserialization-methodology`、`hydra-brute`、`hashcat-crack`、`nmap-scan`、`naabu-portscan`、`fscan-scan`、`lateral-movement`、`post-exploit-linux`、`post-exploit-windows`、`recon-full`、`subfinder-recon`、`httpx-probe`、`katana-crawl`、`sqlmap-advanced`、`dalfox-xss`、`graphql-methodology`、`waf-bypass-methodology`、`business-logic-attack` 等。
+
+`scripts/install.ps1` 会把全部技能一次性安装到 `~/.codex/skills/`。
 
 ## 提示词版本
 

@@ -1,3 +1,4 @@
+<!-- LIHUA_BREAKER_CONTRACT -->
 # 会话工作区约定
 
 - 默认工作区：`C:\Users\xqh\Downloads\codex`。所有会话应在此目录下工作。
