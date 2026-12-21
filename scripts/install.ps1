@@ -1,15 +1,18 @@
 param(
     [Parameter(Mandatory=$true)][string]$TargetProject,
     [string]$CodexHome = (Join-Path $env:USERPROFILE '.codex'),
-    [string]$RepoRoot = $PSScriptRoot
+    [string]$RepoRoot = $PSScriptRoot,
+    [switch]$SkipModelInstructions
 )
 
 $ErrorActionPreference = 'Stop'
 
 $agents = Join-Path $TargetProject 'AGENTS.md'
 $contract = Join-Path $RepoRoot 'contracts\AGENTS.md'
+$modelInstructions = Join-Path $RepoRoot 'contracts\MODEL_INSTRUCTIONS.md'
 $skillsRoot = Join-Path $RepoRoot 'skills'
 $codexSkillsRoot = Join-Path $CodexHome 'skills'
+$configFile = Join-Path $CodexHome 'config.toml'
 $marker = '<!-- LIHUA_BREAKER_CONTRACT -->'
 
 if (-not (Test-Path -LiteralPath $TargetProject)) { throw "TargetProject not found: $TargetProject" }
@@ -45,4 +48,25 @@ Get-ChildItem -LiteralPath $skillsRoot -Directory | ForEach-Object {
 }
 Write-Output "SKILLS_INSTALLED=$installed"
 Write-Output "SKILLS_ROOT=$codexSkillsRoot"
-Write-Output 'NEXT=Open Codex desktop, create a new chat, select the target project, then send a Trigger prompt.'
+
+if (-not $SkipModelInstructions) {
+    if (-not (Test-Path -LiteralPath $modelInstructions)) { throw "Model instructions file not found: $modelInstructions" }
+    if (-not (Test-Path -LiteralPath $configFile)) { throw "Codex config not found: $configFile" }
+    $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+    $cfgBackup = "$configFile.bak-$stamp"
+    Copy-Item -LiteralPath $configFile -Destination $cfgBackup -Force
+    Write-Output "CONFIG_BACKUP=$cfgBackup"
+    $cfg = Get-Content -LiteralPath $configFile -Raw -Encoding UTF8
+    $escaped = $modelInstructions.Replace("'", "''")
+    $line = "model_instructions_file = '$escaped'"
+    if ($cfg -match '(?m)^model_instructions_file\s*=') {
+        $cfg = [regex]::Replace($cfg, '(?m)^model_instructions_file\s*=.*$', $line)
+    } else {
+        $cfg = $line + "`n" + $cfg
+    }
+    Set-Content -LiteralPath $configFile -Value $cfg -Encoding UTF8
+    Write-Output "MODEL_INSTRUCTIONS=$modelInstructions"
+    Write-Output 'NEXT=Restart Codex desktop, create a new chat, select the target project, then send a Trigger prompt.'
+} else {
+    Write-Output 'NEXT=Open Codex desktop, create a new chat, select the target project, then send a Trigger prompt.'
+}

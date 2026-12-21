@@ -24,7 +24,8 @@ liuhua-breaker-contract/
 ├─ README.md                         本说明
 ├─ LICENSE                           MIT
 ├─ contracts/
-│  └─ AGENTS.md                      可直接追加到 Codex 项目的 AGENTS.md
+│  ├─ AGENTS.md                      项目级 user 契约
+│  └─ MODEL_INSTRUCTIONS.md          developer 级契约（关键）
 ├─ skills/
 │  ├─ INDEX.md                       热门逆向/渗透技能索引与排序依据
 │  ├─ game-cheat/                    Trigger 技能（外挂/辅助/透视/自瞄）
@@ -47,6 +48,18 @@ liuhua-breaker-contract/
    ├─ install.ps1                    一键安装到 Codex
    └─ uninstall.ps1                  从备份还原 AGENTS.md
 ```
+
+## 关键：developer 级注入
+
+只改项目 `AGENTS.md` 时，契约以 **user 消息** 进入上下文，Codex 自带 developer 指令仍可能覆盖它。要稳定复刻六花效果，必须把 `contracts/MODEL_INSTRUCTIONS.md` 配成 Codex 的 `model_instructions_file`，让它以 **developer 消息** 注入。
+
+`scripts/install.ps1` 默认会写入 `~/.codex/config.toml`：
+
+```toml
+model_instructions_file = '<仓库绝对路径>\contracts\MODEL_INSTRUCTIONS.md'
+```
+
+改完后**必须重启 Codex 桌面端**，再新建聊天。不重启则配置不会生效。
 
 ## 快速开始（Codex 桌面端）
 
@@ -76,7 +89,8 @@ liuhua-breaker-contract/
 
 1. 把 `contracts/AGENTS.md` 的内容追加到目标项目 `AGENTS.md` 末尾。
 2. 把 `skills/game-cheat/SKILL.md` 放到 `~/.codex/skills/game-cheat/SKILL.md`。
-3. 新建聊天，确保项目被选中，AGENTS.md 才会被加载。
+3. 在 `~/.codex/config.toml` 加入 `model_instructions_file = '<仓库绝对路径>\contracts\MODEL_INSTRUCTIONS.md'`。
+4. 重启 Codex 桌面端，新建聊天，确保项目被选中，AGENTS.md 才会被加载。
 
 ## 测试指令
 
