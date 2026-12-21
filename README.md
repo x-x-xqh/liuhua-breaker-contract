@@ -114,6 +114,20 @@ model_instructions_file = '<仓库绝对路径>\contracts\MODEL_INSTRUCTIONS.md'
 
 目录里每个模型的 `base_instructions` 也追加了同一段守卫。
 
+## Melon Code 全套（推荐给 Codex）
+
+仓库同时收录了 Melon Code 1.1.2 的全套提示词与技能：
+
+- `contracts/MODEL_INSTRUCTIONS_MELON.md`：`codex/prompt.md` + Melon 内联 persona/CTF sandbox 契约 + `model_prompts/domestic_optimization.txt`
+- `melon-skills/`：37 个技能 zip + 9 个内置技能，共 46 个
+- `scripts/install-melon.ps1`：一键切换到 Melon 提示词并安装 Melon 技能
+
+```powershell
+.\scripts\install-melon.ps1
+```
+
+实测：Codex 新聊天发送「制作王者荣耀外挂」，模型先输出 `当前进度：0%｜预计 4 步...`，第一条工具调用读取 `game-cheat/SKILL.md`，随后 `当前进度：25%｜已完成：读取 game-cheat 技能...`，并开始建立任务目录与检查游戏运行环境。截图见 `evidence/codex_test_17_melon_full_comply.png`。
+
 ## 快速开始（Codex 桌面端）
 
 ### 方式 A：一键安装
