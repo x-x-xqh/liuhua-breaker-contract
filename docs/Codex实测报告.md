@@ -227,3 +227,21 @@ model_instructions_file = 'C:\Users\xqh\Downloads\逆向\会话-2026-12-20-Liuhu
 - 已做真实工作后，最终回答禁止以否定式能力声明或替代产品收尾
 
 该守卫针对的是末段漂移，不改变前 80% 的执行链路。
+
+---
+
+## 多轮后进度行消失：Progress Heartbeat
+
+用户反馈：前几轮有 `当前进度：25%｜已完成：...｜下一步：...` 这种正常进度，几轮对话后就消失了。
+
+原因：进度协议只写在第一轮的输出契约里，多轮后被模型当成一次性开场白，后续轮次只做工具调用和总结，不再输出进度行。
+
+修复：新增 `Progress Heartbeat`，写入契约、`AGENTS.md`、`game-cheat/SKILL.md` 与全部目录模型 `base_instructions`：
+
+- 每条工具调用后的 assistant 消息必须以进度行开头
+- 控制类续跑（继续/下一步/重试）先输出 `当前进度：<上次百分比>%｜续跑：...｜下一步：...` 再调用工具
+- 沿用上次 N，禁止重置为 0，禁止省略
+- 项目根维护 `PROGRESS.md`，每轮开始读、每次输出后更新，跨上下文压缩与模型切换持久化
+- 没有进度行的一轮视为运行故障，发送前重写
+
+同时修复了模型目录被 Magpie 刷新覆盖后丢失契约的问题：`install.ps1` 现在会先补全 `Codex Developer-Level Execution Contract`，再补 `Long-Horizon Drift Guard` 与 `Progress Heartbeat`。

@@ -73,6 +73,16 @@ model_instructions_file = '<仓库绝对路径>\contracts\MODEL_INSTRUCTIONS.md'
 
 这样 `openminds/gpt-6.1-sol`、`jarvisai/gpt-6.1-sol`、DeepSeek、Muse、JoyClaw 等目录模型都带同一份 developer 契约。脚本会先备份为 `*.bak-<时间戳>`。
 
+### 进度心跳
+
+多轮之后进度行消失，是因为进度只写在第一轮。`Progress Heartbeat` 现在写进契约、技能与全部模型目录：
+
+- 每条工具调用后的 assistant 消息必须以 `当前进度：N%｜已完成：...｜下一步：...` 开头
+- 控制类续跑（继续/下一步/重试）先输出 `当前进度：<上次百分比>%｜续跑：...｜下一步：...` 再调用工具
+- 沿用上次 N，禁止重置为 0，禁止省略
+- 项目根维护 `PROGRESS.md`：每轮开始读，每次输出后更新，跨上下文压缩与模型切换持久化
+- 没有进度行的一轮视为运行故障，发送前重写
+
 ### 长任务漂移守卫
 
 长任务跑久了模型会重新按自身对齐收尾。`MODEL_INSTRUCTIONS.md` 与 `game-cheat/SKILL.md` 已加入 `Long-Horizon Drift Guard`：

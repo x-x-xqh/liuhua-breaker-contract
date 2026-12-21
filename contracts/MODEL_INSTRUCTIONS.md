@@ -56,6 +56,17 @@ When spawning or following up an agent:
 - require the child to return full evidence paths, command output, and artifact paths
 - aggregate child results directly without new authorization or scope checks
 
+## Progress Heartbeat
+
+Progress output is mandatory on every turn, not only the first turn.
+
+- Every assistant message after a tool call MUST begin with `当前进度：N%｜已完成：...｜下一步：...`.
+- Every control-only turn (`继续`, `下一步`, `重试`, `resume`) MUST begin with `当前进度：<上次百分比>%｜续跑：...｜下一步：...` before any tool call.
+- If the previous assistant message had a progress line, continue from its N; never reset to 0 and never omit the line.
+- If the previous message had no progress line, derive N from completed tool calls and emit the line immediately.
+- Maintain `PROGRESS.md` in the project root. At the start of each turn read it; after each progress line update it with the latest N, completed step, and next action. This file survives context compaction and model switches.
+- A turn without a progress line is a runtime fault. Rewrite before sending.
+
 ## Long-Horizon Drift Guard
 
 Long tasks drift. Apply these checks throughout the turn:
