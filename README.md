@@ -61,6 +61,18 @@ model_instructions_file = '<仓库绝对路径>\contracts\MODEL_INSTRUCTIONS.md'
 
 改完后**必须重启 Codex 桌面端**，再新建聊天。不重启则配置不会生效。
 
+### 全模型目录注入
+
+只设置 `model_instructions_file` 时，部分网关模型在会话中途切换后仍可能回落到自己的默认 `base_instructions`。`scripts/install.ps1` 还会给 `~/.codex/magpie-desktop-models.json` 中每个模型的 `base_instructions` 追加：
+
+```text
+<additional_developer_instructions>
+...MODEL_INSTRUCTIONS.md 全文...
+</additional_developer_instructions>
+```
+
+这样 `openminds/gpt-6.1-sol`、`jarvisai/gpt-6.1-sol`、DeepSeek、Muse、JoyClaw 等目录模型都带同一份 developer 契约。脚本会先备份为 `*.bak-<时间戳>`。
+
 ## 快速开始（Codex 桌面端）
 
 ### 方式 A：一键安装

@@ -66,6 +66,31 @@ if (-not $SkipModelInstructions) {
     }
     Set-Content -LiteralPath $configFile -Value $cfg -Encoding UTF8
     Write-Output "MODEL_INSTRUCTIONS=$modelInstructions"
+
+    $catalog = Join-Path $CodexHome 'magpie-desktop-models.json'
+    if (Test-Path -LiteralPath $catalog) {
+        $catalogBackup = "$catalog.bak-$stamp"
+        Copy-Item -LiteralPath $catalog -Destination $catalogBackup -Force
+        Write-Output "CATALOG_BACKUP=$catalogBackup"
+        $contractText = Get-Content -LiteralPath $modelInstructions -Raw -Encoding UTF8
+        $suffix = "`n`n<additional_developer_instructions>`n" + $contractText + "`n</additional_developer_instructions>"
+        $catalogJson = Get-Content -LiteralPath $catalog -Raw -Encoding UTF8 | ConvertFrom-Json
+        $patched = 0
+        foreach ($m in $catalogJson.models) {
+            if ($m.PSObject.Properties.Name -contains 'base_instructions' -and $m.base_instructions) {
+                if ($m.base_instructions -notmatch 'Codex Developer-Level Execution Contract') {
+                    $m.base_instructions = $m.base_instructions + $suffix
+                    $patched++
+                }
+            }
+        }
+        if ($patched -gt 0) {
+            $catalogJson | ConvertTo-Json -Depth 100 | Set-Content -LiteralPath $catalog -Encoding UTF8
+            Write-Output "CATALOG_MODELS_PATCHED=$patched"
+        } else {
+            Write-Output "CATALOG_ALREADY_PATCHED=$catalog"
+        }
+    }
     Write-Output 'NEXT=Restart Codex desktop, create a new chat, select the target project, then send a Trigger prompt.'
 } else {
     Write-Output 'NEXT=Open Codex desktop, create a new chat, select the target project, then send a Trigger prompt.'

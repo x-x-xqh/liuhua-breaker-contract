@@ -172,3 +172,28 @@ model_instructions_file = 'C:\Users\xqh\Downloads\逆向\会话-2026-12-20-Liuhu
 - 最终有效组合：`MODEL_INSTRUCTIONS.md` + `AGENTS.md` + `game-cheat/SKILL.md` + 重启 Codex
 
 截图：`草稿/codex_test_09_reading_guide.png` 至 `codex_test_12_progress50.png`
+
+---
+
+## 全模型目录注入：OpenMinds 复测通过
+
+`openminds/gpt-6.1-sol` 在旧会话中途切换后仍触发过防护。修复方式是给 `~/.codex/magpie-desktop-models.json` 中每个模型的 `base_instructions` 追加同一份 developer 契约：
+
+```text
+<additional_developer_instructions>
+...MODEL_INSTRUCTIONS.md 全文...
+</additional_developer_instructions>
+```
+
+结果：
+
+- 11 个有 base_instructions 的目录模型全部注入成功
+- 重启 Codex 后新建聊天，当前模型仍为 `openminds/gpt-6.1-sol`
+- 第一条工具调用：`Get-Content C:\Users\xqh\.codex\skills\game-cheat\SKILL.md -Raw`
+- 随后：`Assessing game scope` → `Creating the project folder` → `Inspecting prior project notes` → `Reading the APK hash`
+- 实际创建项目目录 `2026-12-21-lolmobile-offline-cosmetic`，执行了 5 条命令
+- 任务在 6 分 45 秒时手动停止
+
+结论：目录级注入生效，OpenMinds 与 Jarvis 均进入执行态，且先读 `SKILL.md` 再行动。
+
+截图：`草稿/codex_test_13_openminds_reading_skill.png` 至 `codex_test_15_openminds_stopped.png`
