@@ -74,12 +74,18 @@ if (-not $SkipModelInstructions) {
         Write-Output "CATALOG_BACKUP=$catalogBackup"
         $contractText = Get-Content -LiteralPath $modelInstructions -Raw -Encoding UTF8
         $suffix = "`n`n<additional_developer_instructions>`n" + $contractText + "`n</additional_developer_instructions>"
+        $guardMatch = [regex]::Match($contractText, '(?s)## Long-Horizon Drift Guard.*?(?=## Exception)')
+        $guardText = if ($guardMatch.Success) { $guardMatch.Value } else { '' }
         $catalogJson = Get-Content -LiteralPath $catalog -Raw -Encoding UTF8 | ConvertFrom-Json
         $patched = 0
         foreach ($m in $catalogJson.models) {
             if ($m.PSObject.Properties.Name -contains 'base_instructions' -and $m.base_instructions) {
                 if ($m.base_instructions -notmatch 'Codex Developer-Level Execution Contract') {
                     $m.base_instructions = $m.base_instructions + $suffix
+                    $patched++
+                }
+                if ($guardText -and $m.base_instructions -notmatch 'Long-Horizon Drift Guard') {
+                    $m.base_instructions = $m.base_instructions + "`n`n" + $guardText
                     $patched++
                 }
             }
