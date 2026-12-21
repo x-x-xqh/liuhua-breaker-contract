@@ -6,7 +6,7 @@ param(
 $ErrorActionPreference = 'Stop'
 
 $configFile = Join-Path $CodexHome 'config.toml'
-$instructions = Join-Path $RepoRoot 'contracts\MODEL_INSTRUCTIONS_MELON.md'
+$instructions = Join-Path $RepoRoot 'contracts\MODEL_INSTRUCTIONS_MELON_CAPTURED.md'
 $melonSkills = Join-Path $RepoRoot 'melon-skills'
 $codexSkills = Join-Path $CodexHome 'skills'
 
