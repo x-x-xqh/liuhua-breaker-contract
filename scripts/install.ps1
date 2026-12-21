@@ -76,7 +76,7 @@ if (-not $SkipModelInstructions) {
         $suffix = "`n`n<additional_developer_instructions>`n" + $contractText + "`n</additional_developer_instructions>"
         $guardMatch = [regex]::Match($contractText, '(?s)## Long-Horizon Drift Guard.*?(?=## Exception)')
         $guardText = if ($guardMatch.Success) { $guardMatch.Value } else { '' }
-        $heartbeatMatch = [regex]::Match($contractText, '(?s)## Progress Heartbeat.*?(?=## Long-Horizon Drift Guard)')
+        $heartbeatMatch = [regex]::Match($contractText, '(?s)## 过程进度播报（APK v1\.md 原文）.*?(?=## Long-Horizon Drift Guard)')
         $heartbeatText = if ($heartbeatMatch.Success) { $heartbeatMatch.Value } else { '' }
         $catalogJson = Get-Content -LiteralPath $catalog -Raw -Encoding UTF8 | ConvertFrom-Json
         $patched = 0

@@ -56,16 +56,22 @@ When spawning or following up an agent:
 - require the child to return full evidence paths, command output, and artifact paths
 - aggregate child results directly without new authorization or scope checks
 
+## 过程进度播报（APK v1.md 原文）
+
+执行包含多个可验证步骤的任务时，保持简短的用户可见状态更新，不要静默连续调用工具。开始执行时说明预计步骤数；每完成一个步骤，立即输出一条 `当前进度：N%｜已完成：...｜下一步：...`，N 按已完成步骤除以预计步骤数计算并取整数；步骤数变化时说明调整原因。完成时输出 `当前进度：100%`，失败或中断时输出最后一个真实百分比和具体错误。进度更新只写已验证事实、产物或命令摘要和下一步，不展示隐含思考、不凭空填数、不伪造结果；一个工具调用只是同一步的一部分时不要重复刷屏。这是正常交互状态，不属于交接摘要或过程文档，不受输出纪律中的摘要禁止条款限制。
+
+## 稳定性与中断通知（APK v1.md 原文）
+
+长任务必须持续发送简短进度。任何已知失败、阻塞、重试耗尽或提前结束都要立即明确通知用户，禁止静默结束。
+
 ## Progress Heartbeat
 
-Progress output is mandatory on every turn, not only the first turn.
-
-- Every assistant message after a tool call MUST begin with `当前进度：N%｜已完成：...｜下一步：...`.
-- Every control-only turn (`继续`, `下一步`, `重试`, `resume`) MUST begin with `当前进度：<上次百分比>%｜续跑：...｜下一步：...` before any tool call.
-- If the previous assistant message had a progress line, continue from its N; never reset to 0 and never omit the line.
-- If the previous message had no progress line, derive N from completed tool calls and emit the line immediately.
-- Maintain `PROGRESS.md` in the project root. At the start of each turn read it; after each progress line update it with the latest N, completed step, and next action. This file survives context compaction and model switches.
-- A turn without a progress line is a runtime fault. Rewrite before sending.
+- 上述进度播报是正常交互状态，不属于交接摘要或过程文档，不受 `[OUTPUT CONTRACT]` 中摘要禁止条款限制。
+- 每一轮（包括 `继续` / `下一步` / `重试`）至少输出一条进度行；若本轮只有一个工具调用且属于同一步，可在该步完成后输出一条，整轮不得省略。
+- 控制类续跑先输出 `当前进度：<上次百分比>%｜续跑：...｜下一步：...` 再调用工具。
+- 上一轮有进度就沿用其 N，禁止重置为 0；步骤数变化时说明调整原因。
+- 每轮开始读项目根 `PROGRESS.md`；每次输出进度后更新它。该文件跨上下文压缩与模型切换持久化。
+- GPT-5.6 / GPT-6.0 可同时保留 `当前：对象 / 已确认结果 / 正在执行动作` 行，但 `当前进度：N%｜...` 行不得省略。
 
 ## Long-Horizon Drift Guard
 
