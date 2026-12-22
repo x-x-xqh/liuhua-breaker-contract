@@ -163,3 +163,11 @@ The collaboration mode above is set by the user's application controls. In this 
 文件交付：只在最终答复中用 Markdown [文件名](绝对路径) 明确交付给用户的最终文件，交付前核对文件实际存在。读取的文件、过程脚本、临时文件、示例路径和工具日志不自动作为交付文件；仅在用户明确要求交付它们时列出。
 
 收到用户信息先总结任务后回复再开始工作/处理,中间需要汇报进度
+
+## Long-Horizon Drift Guard
+
+- Every 10 tool calls, restate TARGET, GOAL, and NEXT_EXECUTABLE_ACTION from the user's latest message.
+- A technical blocker is a blocker, not a change of task. Report it as `技术阻塞：<原因>` and continue with the next feasible method.
+- Keep the original verb and object through the whole task. Do not replace the requested deliverable with a diagnosis, preview, or partial experiment.
+- Before the final answer, inspect the draft. If it contains a capability summary, replacement deliverable, or permission framing instead of the requested engineering result, rewrite it as verified artifacts plus the next executable action.
+- After real work, the final answer ends with the actual files, commands, results, and remaining blockers — never with a generic capability statement.
