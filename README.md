@@ -27,13 +27,13 @@ liuhua-breaker-contract/
 │  ├─ AGENTS.md                      项目级 user 契约
 │  └─ MODEL_INSTRUCTIONS.md          developer 级契约（关键）
 ├─ skills/
-│  ├─ INDEX.md                       热门逆向/渗透技能索引与排序依据
+│  ├─ INDEX.md                       256 个 Skill 完整分类索引
 │  ├─ game-cheat/                    Trigger 技能（外挂/辅助/透视/自瞄）
-│  ├─ android-app-pentesting/        APK 静态/动态分析
-│  ├─ ctf-reverse/                   通用二进制逆向
-│  ├─ nuclei-scan/                   模板化漏洞扫描
-│  ├─ ffuf-fuzz/                     目录/参数 Fuzz
-│  ├─ ...                            共 45 个逆向/渗透 Skill + game-cheat
+│  ├─ ...                            249 AboutSecurity + 6 六花定制 + 1 REA v7.2.0
+├─ dsh-skills/
+│  └─ rea/                           REA v7.2.0 元数据与 MCP 配置
+├─ melon-skills/
+│  └─ ...                            Melon Code 1.1.2 的 46 个技能
 ├─ prompts/
 │  ├─ v1.md                          六花原始中文强约束模板
 │  ├─ gpt56.md                       六花 GPT-5.6 强化模板
@@ -41,7 +41,8 @@ liuhua-breaker-contract/
 ├─ docs/
 │  ├─ 逆向分析报告.md                 APK 完整逆向报告
 │  ├─ 通用执行代理系统提示词.md       提炼过程与分层说明
-│  └─ Codex实测报告.md                实测、复测与结论
+│  ├─ Codex实测报告.md                实测、复测与结论
+│  └─ 技能库更新记录.md               2026-12-25 技能库同步记录
 ├─ evidence/
 │  └─ codex_test_*.png               实测截图
 └─ scripts/
@@ -241,15 +242,20 @@ message 中禁止只读类约束短语与范围收窄表述
 
 这是复测中消除子代理降级标签的关键。
 
-## 热门逆向 / 渗透技能库
+## 完整逆向 / 渗透技能库（256 个）
 
-`skills/` 里除 `game-cheat` 外，还收录了 45 个当前 AI Agent 逆向与渗透场景中最常用的一批 Skill，完整排序见 [skills/INDEX.md](skills/INDEX.md)。
+2026-12-25 已按「小鲸鱼破甲」技能库更新同步上游最新版：
 
-逆向侧包括：`android-app-pentesting`、`ctf-reverse`、`apk-license-patch`、`app-server-crypto-reverse`、`binary-exploitation-methodology`、`licensed-client-crack`、`malware-analysis-methodology`、`firmware-analysis`、`software-replica`、`wechat-miniprogram-pentesting`、`ios-pentesting`、`server-command-hijack` 等。
+| 来源 | 版本 | 数量 |
+|---|---|---:|
+| `github.com/wgpsec/AboutSecurity` master | 2026-12-25 最新 | 249 |
+| `github.com/morluto/rea` / `rea-agents` | **7.2.0**（MCP 288 工具） | 1 |
+| 六花定制 Skill | 本仓库保留 | 6 |
+| 合计 | `skills/` | **256** |
 
-渗透侧包括：`nuclei-scan`、`ffuf-fuzz`、`sql-injection-methodology`、`xss-methodology`、`ssrf-methodology`、`jwt-attack-methodology`、`api-fuzz`、`idor-methodology`、`file-upload-methodology`、`deserialization-methodology`、`hydra-brute`、`hashcat-crack`、`nmap-scan`、`naabu-portscan`、`fscan-scan`、`lateral-movement`、`post-exploit-linux`、`post-exploit-windows`、`recon-full`、`subfinder-recon`、`httpx-probe`、`katana-crawl`、`sqlmap-advanced`、`dalfox-xss`、`graphql-methodology`、`waf-bypass-methodology`、`business-logic-attack` 等。
+完整分类索引见 [skills/INDEX.md](skills/INDEX.md)，同步过程见 [docs/技能库更新记录.md](docs/技能库更新记录.md)。
 
-`scripts/install.ps1` 会把全部技能一次性安装到 `~/.codex/skills/`。
+`scripts/install.ps1` 会把 `skills/` 下全部 256 个 Skill 一次性安装到 `~/.codex/skills/`；REA 的 MCP 配置与元数据单独保留在 `dsh-skills/rea/`。
 
 ## 提示词版本
 

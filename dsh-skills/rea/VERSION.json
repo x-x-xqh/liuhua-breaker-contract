@@ -1,0 +1,8 @@
+{
+  "name": "rea-agents",
+  "version": "7.2.0",
+  "upstream": "https://github.com/morluto/rea",
+  "mcpName": "io.github.morluto/rea",
+  "tool_count": 288,
+  "license": "MIT"
+}
